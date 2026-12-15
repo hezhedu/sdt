@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "manifest": "artifacts/inputs.json",
+  "manifestSha256": "b9220ec0878c1da18eb10c0a9d86a926764bb1b4454ffe959919b19ed998cc19",
+  "digest": "817b23663cc3f1706a26263f61055c73380dda906d5b8407fe4f0c5cab1d9b95",
+  "sources": [
+    {
+      "id": "business-requirements",
+      "role": "requirements",
+      "path": "spec/login.md",
+      "version": "V1",
+      "status": "unknown",
+      "sha256": "ca2341dda73a595b292ba40435ea48ddbc32f42dac75620ac541725818c528a0",
+      "content": "# 登录功能规格 V1\n\n这是用于验证 SDT 流程的本地演示应用，不是生产认证系统。演示账号为 `tester@example.com`，密码为 `Correct123!`。\n\n## 验收标准\n\n- **REQ-001**：给定未登录用户，使用正确邮箱和密码登录后，应进入 `/dashboard`，显示标题“欢迎回来”和邮箱。\n- **REQ-002**：给定已存在账号，输入错误密码后，应停留在登录页，显示“邮箱或密码错误”，且不能进入工作台。\n- **REQ-003**：给定空邮箱，提交后显示“请输入邮箱”，不能进入工作台。空密码时显示“请输入密码”，不能进入工作台。\n- **REQ-004**：给定不存在的账号，提交后显示“邮箱或密码错误”，不能进入工作台。\n- **REQ-005**：给定未登录用户直接访问 `/dashboard`，应重定向到登录页，不显示工作台标题。\n- **REQ-006**：给定已登录用户，退出后回到登录页，再直接访问 `/dashboard` 仍不能进入工作台。\n\n## 范围与边界\n\n本轮覆盖功能正确性与基本访问控制。不验证生产级密码存储、暴力破解防护、性能、兼容性和无障碍完整性；不能据此声明生产安全性。\n\n## 缺陷实验\n\n`fixed` 是符合规格的版本；`buggy` 版本故意只检查邮箱是否存在，忽略非空密码是否正确。使用完全相同的用例和断言测试两个版本。\n"
+    }
+  ],
+  "missing": [],
+  "warnings": [
+    "business-requirements: 文档状态为 unknown，不能自动视为已批准的规格"
+  ]
+}

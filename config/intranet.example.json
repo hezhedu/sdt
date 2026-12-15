@@ -1,0 +1,31 @@
+{
+  "name": "intranet-test",
+  "baseUrl": "https://CHANGE-ME.invalid",
+  "browser": {
+    "channel": "chrome",
+    "headless": false
+  },
+  "timeouts": {
+    "actionMs": 10000,
+    "navigationMs": 30000,
+    "assertionMs": 10000,
+    "healthMs": 15000
+  },
+  "healthCheck": {
+    "enabled": true,
+    "path": "/login",
+    "expectedStatuses": [200]
+  },
+  "tls": {
+    "ignoreHTTPSErrors": false
+  },
+  "routes": {
+    "login": "/login",
+    "success": "/home",
+    "protected": "/home"
+  },
+  "credentials": {
+    "usernameEnv": "SDT_USERNAME",
+    "passwordEnv": "SDT_PASSWORD"
+  }
+}

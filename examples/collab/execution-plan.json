@@ -1,0 +1,12 @@
+{
+  "cliConfig": "config/playwright-cli.local.json",
+  "allowedEffects": [
+    "read",
+    "navigate",
+    "input",
+    "submit"
+  ],
+  "maxSteps": 50,
+  "maxCliTimeMs": 600000,
+  "dataSetupBoundary": "每次创建/修改业务数据前独立确认；不自动删除共享数据"
+}

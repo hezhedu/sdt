@@ -1,0 +1,32 @@
+{
+  "name": "sdt",
+  "version": "1.0.0",
+  "description": "可追踪的规格驱动测试验证闭环",
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "sdt:validate": "node scripts/sdt.mjs validate",
+    "sdt:run": "node scripts/sdt.mjs run",
+    "sdt:verify": "node scripts/sdt.mjs verify",
+    "demo": "node demo/server.mjs",
+    "sdt:review": "node scripts/sdt.mjs review",
+    "sdt:confirm": "node scripts/sdt.mjs confirm",
+    "sdt:status": "node scripts/sdt.mjs status",
+    "sdt:finalize": "node scripts/sdt.mjs finalize",
+    "test:browser": "node --test tests/browser.integration.mjs",
+    "sdt:inputs": "node scripts/sdt.mjs inputs",
+    "sdt:spec": "node scripts/sdt.mjs spec",
+    "sdt:doctor": "node scripts/sdt.mjs doctor",
+    "package:intranet": "node scripts/package-intranet.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

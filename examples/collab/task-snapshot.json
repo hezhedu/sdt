@@ -1,0 +1,7 @@
+{
+  "operation": "snapshot",
+  "args": [],
+  "effect": "read",
+  "caseId": "TC-001",
+  "note": "读取当前页面，不能把快照命令成功当作测试通过"
+}

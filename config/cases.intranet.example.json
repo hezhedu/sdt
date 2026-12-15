@@ -1,0 +1,20 @@
+{
+  "description": "仅为真实系统用例写法示例；先按真实需求生成 Test Spec，更新 ID 和页面定位后再评审，不要直接覆盖现有用例运行。",
+  "cases": [
+    {
+      "id": "TC-LOGIN-001",
+      "title": "有效账号可以登录",
+      "kind": "normal",
+      "requirements": ["REQ-LOGIN-001"],
+      "testConditions": ["TCOND-LOGIN-001"],
+      "precondition": "测试账号存在且有访问权限；本机已设置 SDT_USERNAME、SDT_PASSWORD。",
+      "steps": [
+        { "action": "goto", "pathFromConfig": "login" },
+        { "action": "fill", "selector": "input[name='username']", "valueFromEnv": "SDT_USERNAME" },
+        { "action": "fill", "selector": "input[name='password']", "valueFromEnv": "SDT_PASSWORD" },
+        { "action": "click", "role": "button", "name": "登录" },
+        { "action": "expectUrl", "pathFromConfig": "success" }
+      ]
+    }
+  ]
+}

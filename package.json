@@ -1,0 +1,21 @@
+{
+  "name": "sdt",
+  "version": "3.0.0",
+  "description": "七阶段人工协作 SDT：直接复用离线技能和现有 Playwright CLI",
+  "scripts": {
+    "sdt": "node scripts/sdt-collab.mjs",
+    "test": "node scripts/test-collab.mjs",
+    "test:legacy": "node scripts/test.mjs",
+    "test:browser:legacy": "node --test tests/browser.integration.mjs",
+    "test:cli": "node --test tests/collab/live-cli.integration.mjs",
+    "package:intranet": "node scripts/package-collab.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

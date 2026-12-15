@@ -1,0 +1,18 @@
+{
+  "operation": "eval",
+  "args": [
+    "() => ({ url: location.pathname, hasHeading: !!document.querySelector(\"h1\") })"
+  ],
+  "effect": "read",
+  "caseId": "TC-001",
+  "assertion": {
+    "path": [
+      "url"
+    ],
+    "equals": "/dashboard",
+    "covers": [
+      0
+    ]
+  },
+  "note": "演示断言；实际预期必须来自确认的 Test Spec，不能凭观察改写"
+}

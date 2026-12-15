@@ -1,0 +1,31 @@
+{
+  "facts": [
+    {
+      "id": "CTX-001",
+      "text": "演示账号登录后进入工作台，真实系统需要重新确认",
+      "sourceType": "document",
+      "source": "spec/login.md / REQ-001"
+    }
+  ],
+  "journeys": [
+    {
+      "id": "JOURNEY-001",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "steps": [
+        "打开登录入口",
+        "填写演示账号密码并提交",
+        "检查工作台地址、标题和账号信息"
+      ]
+    }
+  ],
+  "questions": [],
+  "relatedModules": [
+    "认证",
+    "会话"
+  ],
+  "unchangedBehaviors": [
+    "本样例只演示成功路径，不宣称覆盖其他功能"
+  ]
+}

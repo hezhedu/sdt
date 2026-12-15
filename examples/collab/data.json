@@ -1,0 +1,28 @@
+{
+  "readiness": "not-ready",
+  "datasets": [
+    {
+      "id": "DATA-001",
+      "caseIds": [
+        "TC-001"
+      ],
+      "owner": "待人工指定",
+      "method": "existing",
+      "reference": "使用环境变量或人工登录，不在此写账号密码",
+      "preconditions": "账号状态和角色需核实",
+      "state": "planned",
+      "evidence": [],
+      "cleanup": {
+        "policy": "none",
+        "instructions": "现有共享账号不删除，运行后按人工确认的方式退出"
+      }
+    }
+  ],
+  "notRequired": [],
+  "questions": [
+    {
+      "question": "账号是否可用，是否允许提交登录？",
+      "resolution": ""
+    }
+  ]
+}

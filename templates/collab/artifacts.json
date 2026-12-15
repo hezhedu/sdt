@@ -1,0 +1,41 @@
+{
+  "requirements.json": {
+    "objective": "",
+    "source": "",
+    "sourceSha256": "",
+    "requirements": [],
+    "unchangedBehaviors": [],
+    "changeImpact": [],
+    "assumptions": [],
+    "openQuestions": []
+  },
+  "test-spec-draft.json": {
+    "id": "",
+    "title": "",
+    "version": "V1-draft",
+    "status": "draft",
+    "inputDigest": "",
+    "objective": "",
+    "scope": { "in": [], "out": [] },
+    "sourceAnalysis": [],
+    "strategy": [],
+    "environment": { "target": "待确认", "browser": "现有 Playwright CLI 能力待探测", "accounts": ["待确认"], "data": ["待确认"], "dependencies": ["待确认"] },
+    "criteria": { "entry": [], "exit": [], "blocked": [] },
+    "risks": [],
+    "conditions": [],
+    "conflicts": [],
+    "openQuestions": []
+  },
+  "test-spec.json": {},
+  "context.json": {
+    "facts": [],
+    "journeys": [],
+    "questions": [],
+    "relatedModules": [],
+    "unchangedBehaviors": [],
+    "projectContextFile": ".agents/qa-project-context.md"
+  },
+  "cases.json": { "cases": [] },
+  "data.json": { "readiness": "not-ready", "datasets": [], "notRequired": [], "questions": [] },
+  "execution-plan.json": { "cliConfig": "config/playwright-cli.local.json", "allowedEffects": ["read", "navigate", "input"], "maxSteps": 50, "maxCliTimeMs": 600000, "dataSetupBoundary": "准备方案与具体操作需人工确认；不自动清理共享业务数据" }
+}

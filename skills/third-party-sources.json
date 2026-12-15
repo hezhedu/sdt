@@ -1,0 +1,109 @@
+{
+  "purpose": "实际加载的离线原始技能；不锁定或安装 Playwright CLI",
+  "sources": [
+    {
+      "name": "test-planning",
+      "repository": "https://github.com/petrkindlmann/qa-skills",
+      "sourcePath": "skills/test-planning",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "52fd5fda33c7713213a16fdf77aa2d34718cebfce8d5dfc29acae10a06f8111b",
+        "SKILL.md": "6b1290c5e605b0cd2a58aa1fed537110d37dda27665e70a29921e5fcc5d9dfe6",
+        "references/plan-documents.md": "aa4a40bc1434847bd149cb42b2288564f9e53f05bc658fdb80d40b4ec1b982ab",
+        "references/tracking-formats.md": "c7afaec034ab7ed5cb6914db2e5ad8792ab9cc039d180f1c3eb0dccceaf62ded",
+        "references/workflow-templates.md": "48625e9c33e73a0a6b196d232cda20ea16fea4680263c60bbb2ab5f295d185a6"
+      }
+    },
+    {
+      "name": "qa-project-context",
+      "repository": "https://github.com/petrkindlmann/qa-skills",
+      "sourcePath": "skills/qa-project-context",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "52fd5fda33c7713213a16fdf77aa2d34718cebfce8d5dfc29acae10a06f8111b",
+        "SKILL.md": "6e5b2d4bb7f9ffc52144e242fb5a0c969c9920b5fdf2dea82e229ea7e3e1c8bc",
+        "references/examples.md": "be4001f6a891d494f7c4ecd2e81ad68bf66c9196697a22d0ae336d9218f3579d"
+      }
+    },
+    {
+      "name": "test-case-management",
+      "repository": "https://github.com/petrkindlmann/qa-skills",
+      "sourcePath": "skills/test-case-management",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "52fd5fda33c7713213a16fdf77aa2d34718cebfce8d5dfc29acae10a06f8111b",
+        "SKILL.md": "bae4d8c655ce9a5ff9559fd34557e54e31c86d0cd8ca95eb045bf661b35c7055",
+        "references/import-and-traceability.md": "cac7135114b9cb61b46760ec063468b22a6525d45eedff97d0bfe58335e92fc4",
+        "references/linting.md": "1fac5daceb7223f57920d55396821944d04f2d146ee5afef3ea6d6dbd2e6e020",
+        "references/tool-apis.md": "aef938ee065808101c8d84dfac1dacd03e1daca13948dcd4d24b454d157a8670"
+      }
+    },
+    {
+      "name": "test-data-management",
+      "repository": "https://github.com/petrkindlmann/qa-skills",
+      "sourcePath": "skills/test-data-management",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "52fd5fda33c7713213a16fdf77aa2d34718cebfce8d5dfc29acae10a06f8111b",
+        "SKILL.md": "f279e04efafe30507a5e2c18c57b3987c159c0f685d9a59591cf7fc91576464f",
+        "references/factories.md": "45c0d227d7681a229dadac258459ebab1cb9605f0b665bd446df5c05d277d454",
+        "references/seeding-and-synthetic.md": "934fa21a699f8e4ca06132de13210c710ac67b3aba78a34219d9736c5e718e5f"
+      }
+    },
+    {
+      "name": "exploratory-testing",
+      "repository": "https://github.com/petrkindlmann/qa-skills",
+      "sourcePath": "skills/exploratory-testing",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "52fd5fda33c7713213a16fdf77aa2d34718cebfce8d5dfc29acae10a06f8111b",
+        "SKILL.md": "c0dd7d003ef4f337369a57fa71dea1d2c7a08832706c9fba0526d6eac28ad2e8",
+        "references/heuristics-and-automation.md": "9bceb9dc1ee1844eac22c4fcc977a843afb38b651c36f57bb41ab8bd41a1682e",
+        "references/session-templates.md": "83c1c8111c9fabee15037ef99f41c63f059d750874507aef51596a03788842ef"
+      }
+    },
+    {
+      "name": "qa-metrics",
+      "repository": "https://github.com/petrkindlmann/qa-skills",
+      "sourcePath": "skills/qa-metrics",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "52fd5fda33c7713213a16fdf77aa2d34718cebfce8d5dfc29acae10a06f8111b",
+        "SKILL.md": "a315e2ea5cc3065f76292e97fed8a19eddfc7bc839af333e0de74ffd276c5dae",
+        "references/dashboards.md": "d70736215d5907af3ccdca61e156454fae7f18d88bd730d16ab1ab4d64182b48",
+        "references/rollout.md": "b93ce6794f0aa05d3fd73c03eff8816cdd5cdc84380d6a1a7835d7b2a8dce3cc"
+      }
+    },
+    {
+      "name": "qa-report-humanizer",
+      "repository": "https://github.com/petrkindlmann/qa-skills",
+      "sourcePath": "skills/qa-report-humanizer",
+      "license": "MIT",
+      "files": {
+        "LICENSE": "52fd5fda33c7713213a16fdf77aa2d34718cebfce8d5dfc29acae10a06f8111b",
+        "SKILL.md": "9f3b3e64b9d6fbbbb2e1eba49fa99cc298b7d9d2b84ad5a9c38043ae314dcdc7",
+        "references/filler-blocklist.md": "a8dd8db88199978824255afb7917db6cde5425d008bd0752e00051ea80d80484"
+      }
+    },
+    {
+      "name": "playwright-cli",
+      "repository": "https://github.com/microsoft/playwright-cli",
+      "sourcePath": "skills/playwright-cli",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda",
+        "SKILL.md": "5496dc89594cae778ee7b06d96a7ad494419e1d6a7cbead885737da4840f683b",
+        "references/element-attributes.md": "bf19aa4671e0a50a0fefa9c790f39124e803060eefe395042b723c29fcb7faa2",
+        "references/playwright-tests.md": "c5b0719fef2cfdff50bd744051b2f9afc119775db4b48e9b2882c1cf3886797c",
+        "references/pr-attachments.md": "24b118e74598be72e73e24fe223d295b9099c85b1860a7c8f6e5690c9038fa2a",
+        "references/request-mocking.md": "659d700e0bdf3aab40ae6cdfc2fc79448e442d60314594b68ebc2e80deb3a16c",
+        "references/running-code.md": "eac97e0b77e723f8b1d7b64f276f92efa72f74453f45a805352d27ea1853a495",
+        "references/session-management.md": "227cb426f0f8aa4421917140dcb7631a621b15181584a38cf5b11ababf895b9e",
+        "references/storage-state.md": "71e90f774b5a7d61367f2336940f30be7c5693d43197b63d1154634b99ae5045",
+        "references/test-generation.md": "b9c5dda349a469b9abf9f10f3787135e6521f433f5743de399a164e14e76f7ce",
+        "references/tracing.md": "4e397e16e6bd92d8696cb815c4ee6dc4ce0be1da9e760e261a9c30b44c7857c7",
+        "references/video-recording.md": "3d20658567df37fdb35139a8a855e3d5595247aa5888daadd8635a1f56fcf5cd"
+      }
+    }
+  ]
+}

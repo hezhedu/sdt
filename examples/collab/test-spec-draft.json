@@ -1,0 +1,104 @@
+{
+  "id": "TEST-SPEC-LOGIN",
+  "title": "登录功能测试规格",
+  "version": "V3-sample",
+  "inputDigest": "817b23663cc3f1706a26263f61055c73380dda906d5b8407fe4f0c5cab1d9b95",
+  "generatedBy": "隔离测试夹具，不代表项目人工审批",
+  "objective": "验证登录、拒绝认证、必填校验、工作台访问控制与退出行为，并保留需求到执行证据的追踪。",
+  "sourceAnalysis": [
+    {
+      "sourceId": "business-requirements",
+      "usage": "主要业务验收依据",
+      "findings": "保留六条需求；任务遗漏不缩减验收范围。"
+    }
+  ],
+  "scope": {
+    "in": [
+      "正确账号登录并显示账号信息",
+      "拒绝错误密码和不存在账号",
+      "分别验证空邮箱和空密码",
+      "匿名与退出后的工作台访问限制"
+    ],
+    "out": [
+      "生产级密码存储",
+      "暴力破解防护",
+      "性能",
+      "生产安全性声明",
+      "多浏览器兼容",
+      "无障碍完整性",
+      "未定义的空白、格式、大小写、长度、同时为空的提示优先级和会话超时"
+    ]
+  },
+  "strategy": [
+    {
+      "level": "e2e",
+      "method": "Playwright 浏览器操作与确定性断言",
+      "rationale": "验收主要是页面行为和会话访问控制；拒绝场景需要尝试访问工作台，不能只检查提示。"
+    }
+  ],
+  "environment": {
+    "target": "本地演示应用；执行计划明确 fixed / buggy 版本与地址，真实系统需另行配置",
+    "browser": "Playwright Chromium；未安装时使用本机 Chrome，无头模式",
+    "accounts": [
+      "演示账号 tester@example.com，密码由演示环境提供"
+    ],
+    "data": [
+      "已存在账号",
+      "不存在账号 unknown@example.com",
+      "错误密码、空邮箱、空密码"
+    ],
+    "dependencies": [
+      "本地 Node.js 服务和浏览器可用",
+      "用例间隔离浏览器上下文"
+    ]
+  },
+  "criteria": {
+    "entry": [
+      "输入与 Test Spec 经人工确认",
+      "用例关联全部测试条件且已确认",
+      "执行计划、环境和数据已确认"
+    ],
+    "exit": [
+      "范围内全部用例和断言通过",
+      "证据完整；失败、错误、阻塞或未执行不算验收通过",
+      "执行结果和最终结论经人工确认"
+    ],
+    "blocked": [
+      "目标服务或浏览器不可用",
+      "账号、数据或必要环境缺失",
+      "需求冲突未解决或 Test Spec / 用例未经确认"
+    ]
+  },
+  "risks": [
+    "需求关联完整不证明场景完整",
+    "UI 提示不能替代访问控制验证",
+    "本轮不能作生产安全性声明",
+    "来源状态 unknown，须人工确认适用性"
+  ],
+  "conditions": [
+    {
+      "id": "TCOND-001",
+      "title": "有效账号登录",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "sourceRefs": [
+        {
+          "sourceId": "business-requirements",
+          "quote": "给定未登录用户，使用正确邮箱和密码登录后，应进入 `/dashboard`，显示标题“欢迎回来”和邮箱。"
+        }
+      ],
+      "given": "未登录用户",
+      "when": "提交正确邮箱与密码",
+      "then": "进入 /dashboard，显示欢迎回来和邮箱",
+      "level": "e2e",
+      "automation": "playwright-cli",
+      "priority": "P1"
+    }
+  ],
+  "conflicts": [],
+  "openQuestions": [
+    "需人工确认登录后的真实入口和所用账号角色"
+  ],
+  "status": "draft"
+}

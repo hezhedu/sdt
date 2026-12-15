@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "sources": [
+    { "id": "business-requirements", "role": "requirements", "path": "spec/login.md", "version": "V1", "status": "unknown" },
+    { "id": "login-sdd-spec", "role": "sdd-spec", "path": "sdd/login/spec.md", "version": "V1", "status": "draft", "optional": true },
+    { "id": "login-sdd-plan", "role": "sdd-plan", "path": "sdd/login/plan.md", "version": "V1", "status": "draft", "optional": true },
+    { "id": "login-sdd-todo", "role": "sdd-todo", "path": "sdd/login/todo.md", "version": "V1", "status": "draft", "optional": true }
+  ]
+}

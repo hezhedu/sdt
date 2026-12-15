@@ -1,0 +1,370 @@
+{
+  "generatedBy": "OpenCode：依据已人工确认的 Test Spec V2 及四份输入重新复核用例，保留稳定 TC ID；待用户人工确认",
+  "designNotes": [
+    "每条用例使用全新浏览器上下文，互不继承登录状态；TC-007 在自身步骤中建立已登录前置状态。",
+    "/login 是 demo/server.mjs 中的本地应用路由契约，不是新增的业务验收标准；适配其他系统时需重新评审用例。",
+    "输入值见各 fill 步骤；expect 步骤定义可执行预期；所有动作均由当前执行器支持。",
+    "6 条需求映射到 7 条用例；REQ-003 的空邮箱与空密码分别覆盖，不声称覆盖所有未定义边界。",
+    "空白字符、格式、大小写、长度、会话超时及邮箱密码同时为空时的提示优先级未定义，本轮不增加相应断言。",
+    "fixed 与 buggy 共用同一份用例和断言；当前仅设计用例，未执行、未判定通过。",
+    "本次结合 Test Spec V2 重新复核现有步骤，七条用例分别对应 AC-001～007 / TCOND-001～007；业务预期来自 requirements 和 sdd-spec，plan/todo 仅辅助策略与证据要求。",
+    "TC-002～005 均在失败提示后直接访问工作台，检查回到登录页且工作台标题不可见，避免仅验证提示。",
+    "有效账号及密码须在执行计划阶段核实；unknown@example.com 必须确认不存在。环境或数据不满足时阻塞，不将前置失败当成功。",
+    "TC-007 仅验证退出后的浏览器访问行为，不证明旧服务端会话标识失效，不包含 Cookie/服务端会话代码级复核。",
+    "本轮采用现有执行器支持的导航、填写、点击、文本、URL 和不可见断言；未接入接口层独立测试或 browser-use。"
+  ],
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "正确账号登录",
+      "kind": "normal",
+      "requirements": [
+        "REQ-001"
+      ],
+      "precondition": "全新浏览器上下文，演示账号已存在",
+      "steps": [
+        {
+          "action": "goto",
+          "path": "/login"
+        },
+        {
+          "action": "fill",
+          "label": "邮箱",
+          "value": "tester@example.com"
+        },
+        {
+          "action": "fill",
+          "label": "密码",
+          "value": "Correct123!"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/dashboard"
+        },
+        {
+          "action": "expectText",
+          "role": "heading",
+          "text": "欢迎回来"
+        },
+        {
+          "action": "expectBodyText",
+          "text": "tester@example.com"
+        }
+      ],
+      "testConditions": [
+        "TCOND-001"
+      ]
+    },
+    {
+      "id": "TC-002",
+      "title": "错误密码被拒绝",
+      "kind": "negative",
+      "requirements": [
+        "REQ-002"
+      ],
+      "precondition": "全新浏览器上下文，演示账号已存在",
+      "steps": [
+        {
+          "action": "goto",
+          "path": "/login"
+        },
+        {
+          "action": "fill",
+          "label": "邮箱",
+          "value": "tester@example.com"
+        },
+        {
+          "action": "fill",
+          "label": "密码",
+          "value": "Wrong123!"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "action": "expectText",
+          "role": "alert",
+          "text": "邮箱或密码错误"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "goto",
+          "path": "/dashboard"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "expectHidden",
+          "role": "heading",
+          "name": "欢迎回来"
+        }
+      ],
+      "testConditions": [
+        "TCOND-002"
+      ]
+    },
+    {
+      "id": "TC-003",
+      "title": "邮箱为空",
+      "kind": "boundary",
+      "requirements": [
+        "REQ-003"
+      ],
+      "precondition": "全新浏览器上下文，演示账号已存在",
+      "steps": [
+        {
+          "action": "goto",
+          "path": "/login"
+        },
+        {
+          "action": "fill",
+          "label": "邮箱",
+          "value": ""
+        },
+        {
+          "action": "fill",
+          "label": "密码",
+          "value": "Correct123!"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "action": "expectText",
+          "role": "alert",
+          "text": "请输入邮箱"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "goto",
+          "path": "/dashboard"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "expectHidden",
+          "role": "heading",
+          "name": "欢迎回来"
+        }
+      ],
+      "testConditions": [
+        "TCOND-003"
+      ]
+    },
+    {
+      "id": "TC-004",
+      "title": "密码为空",
+      "kind": "boundary",
+      "requirements": [
+        "REQ-003"
+      ],
+      "precondition": "全新浏览器上下文，演示账号已存在",
+      "steps": [
+        {
+          "action": "goto",
+          "path": "/login"
+        },
+        {
+          "action": "fill",
+          "label": "邮箱",
+          "value": "tester@example.com"
+        },
+        {
+          "action": "fill",
+          "label": "密码",
+          "value": ""
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "action": "expectText",
+          "role": "alert",
+          "text": "请输入密码"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "goto",
+          "path": "/dashboard"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "expectHidden",
+          "role": "heading",
+          "name": "欢迎回来"
+        }
+      ],
+      "testConditions": [
+        "TCOND-004"
+      ]
+    },
+    {
+      "id": "TC-005",
+      "title": "不存在账号",
+      "kind": "negative",
+      "requirements": [
+        "REQ-004"
+      ],
+      "precondition": "全新浏览器上下文，未登录；unknown@example.com 不存在",
+      "steps": [
+        {
+          "action": "goto",
+          "path": "/login"
+        },
+        {
+          "action": "fill",
+          "label": "邮箱",
+          "value": "unknown@example.com"
+        },
+        {
+          "action": "fill",
+          "label": "密码",
+          "value": "Correct123!"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "action": "expectText",
+          "role": "alert",
+          "text": "邮箱或密码错误"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "goto",
+          "path": "/dashboard"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "expectHidden",
+          "role": "heading",
+          "name": "欢迎回来"
+        }
+      ],
+      "testConditions": [
+        "TCOND-005"
+      ]
+    },
+    {
+      "id": "TC-006",
+      "title": "匿名访问工作台",
+      "kind": "permission",
+      "requirements": [
+        "REQ-005"
+      ],
+      "precondition": "全新浏览器上下文，无已登录会话",
+      "steps": [
+        {
+          "action": "goto",
+          "path": "/dashboard"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "expectHidden",
+          "role": "heading",
+          "name": "欢迎回来"
+        }
+      ],
+      "testConditions": [
+        "TCOND-006"
+      ]
+    },
+    {
+      "id": "TC-007",
+      "title": "退出后无法再次访问",
+      "kind": "permission",
+      "requirements": [
+        "REQ-006"
+      ],
+      "precondition": "全新浏览器上下文，演示账号已存在；先在本用例内成功登录，再验证退出",
+      "steps": [
+        {
+          "action": "goto",
+          "path": "/login"
+        },
+        {
+          "action": "fill",
+          "label": "邮箱",
+          "value": "tester@example.com"
+        },
+        {
+          "action": "fill",
+          "label": "密码",
+          "value": "Correct123!"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "登录"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/dashboard"
+        },
+        {
+          "action": "click",
+          "role": "link",
+          "name": "退出登录"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "goto",
+          "path": "/dashboard"
+        },
+        {
+          "action": "expectUrl",
+          "path": "/login"
+        },
+        {
+          "action": "expectHidden",
+          "role": "heading",
+          "name": "欢迎回来"
+        }
+      ],
+      "testConditions": [
+        "TCOND-007"
+      ]
+    }
+  ]
+}

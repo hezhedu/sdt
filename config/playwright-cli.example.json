@@ -1,0 +1,9 @@
+{
+  "command": "playwright-cli",
+  "prefixArgs": [],
+  "baseUrl": "",
+  "allowedOrigins": [],
+  "sessionArgs": ["-s={session}"],
+  "timeoutMs": 30000,
+  "secretEnv": ["SDT_USERNAME", "SDT_PASSWORD"]
+}

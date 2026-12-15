@@ -1,0 +1,21 @@
+node_modules/
+.venv/
+.DS_Store
+config/*.local.json
+.npmrc
+dist/
+
+# Local execution state and generated evidence
+sessions/
+outputs/
+artifacts/*
+!artifacts/inputs.json
+
+# Local presentation builds and credentials
+.ppt-build*/
+.codex-finalizer/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
